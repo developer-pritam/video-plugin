@@ -1,0 +1,14 @@
+{
+  "name": "reel",
+  "description": "Topic in, Reel out. Research, script, voice, real visuals, captions, and a postable 9:16 video with one command.",
+  "owner": {
+    "name": "Pritam"
+  },
+  "plugins": [
+    {
+      "name": "reel",
+      "source": "./plugin",
+      "description": "Turn any topic into a researched, narrated, captioned Instagram Reel built from real footage, archives, data, and maps."
+    }
+  ]
+}

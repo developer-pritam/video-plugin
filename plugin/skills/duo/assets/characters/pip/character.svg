@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" class="duo-svg" data-character="pip"
+  style="--skin:#f1c6a6;--skin-shade:#d9a07f;--hair:#d9622b;--hair-hi:#f07f42;--brow:#a8441a;--top:#f2b632;--top-shade:#d6971b;--under:#fbf3dc;--ink:#2a1a1f;--mouth:#4a1f28;--tongue:#e07a82;--blush:#ef7f6a;--frame:#1c1b22">
+  <!-- Drawn facing the viewer, gesture arm on the viewer's right. Mirror with scaleX(-1) to face left. -->
+  <g class="body">
+    <path class="c-top" d="M88 900 C94 758 114 650 182 610 C222 588 256 580 300 580 C344 580 378 588 418 610 C486 650 506 758 512 900 Z"/>
+    <path class="c-top-shade" d="M418 610 C486 650 506 758 512 900 L462 900 C462 786 452 696 418 610 Z"/>
+    <path class="c-top-shade" d="M200 604 C212 556 258 544 300 544 C342 544 388 556 400 604 C362 632 238 632 200 604 Z"/>
+    <path class="c-top-shade" d="M196 818 L404 818 L420 900 L180 900 Z"/>
+    <path class="s-white" stroke-width="7" d="M276 624 L270 712 M324 624 L330 712"/>
+    <circle class="c-white" cx="270" cy="718" r="8"/>
+    <circle class="c-white" cx="330" cy="718" r="8"/>
+  </g>
+  <g class="neck">
+    <path class="c-skin" d="M266 494 L266 592 Q300 614 334 592 L334 494 Z"/>
+    <path class="c-skin-shade" d="M266 508 Q300 548 334 508 L334 534 Q300 566 266 534 Z"/>
+  </g>
+  <g class="arm-idle">
+    <path class="c-top" d="M160 618 C120 662 106 760 112 846 L166 850 C168 776 176 702 198 648 Z"/>
+    <ellipse class="c-skin" cx="139" cy="862" rx="28" ry="30"/>
+  </g>
+  <g class="arm-g-down">
+    <path class="c-top-shade" d="M440 618 C480 662 494 760 488 846 L434 850 C432 776 424 702 402 648 Z"/>
+    <ellipse class="c-skin" cx="461" cy="862" rx="28" ry="30"/>
+  </g>
+  <g class="arm-g-up">
+    <path class="c-top-shade" d="M440 622 C492 648 518 700 518 762 L474 772 C470 722 456 682 408 654 Z"/>
+    <path class="c-top-shade" d="M518 760 C516 700 504 652 492 612 L452 620 C462 662 470 712 474 772 Z"/>
+    <ellipse class="c-skin" cx="446" cy="552" rx="10" ry="20" transform="rotate(-14 446 552)"/>
+    <ellipse class="c-skin" cx="464" cy="540" rx="10" ry="22"/>
+    <ellipse class="c-skin" cx="484" cy="540" rx="10" ry="22"/>
+    <ellipse class="c-skin" cx="502" cy="550" rx="9" ry="19" transform="rotate(14 502 550)"/>
+    <ellipse class="c-skin" cx="474" cy="588" rx="36" ry="36"/>
+    <ellipse class="c-skin" cx="436" cy="596" rx="11" ry="21" transform="rotate(-48 436 596)"/>
+    <path class="s-shade" stroke-width="4" d="M462 596 Q474 606 488 596"/>
+  </g>
+  <g class="head-wrap">
+    <g class="head">
+      <ellipse class="c-skin" cx="156" cy="378" rx="20" ry="30"/>
+      <ellipse class="c-skin" cx="444" cy="378" rx="20" ry="30"/>
+      <path class="c-skin" d="M300 202 C394 202 448 264 448 360 C448 454 385 522 300 522 C215 522 152 454 152 360 C152 264 206 202 300 202 Z"/>
+      <g class="hair">
+        <circle class="c-hair" cx="164" cy="304" r="40"/>
+        <circle class="c-hair" cx="436" cy="304" r="40"/>
+        <circle class="c-hair" cx="186" cy="244" r="50"/>
+        <circle class="c-hair" cx="414" cy="244" r="50"/>
+        <circle class="c-hair" cx="236" cy="198" r="54"/>
+        <circle class="c-hair" cx="364" cy="198" r="54"/>
+        <circle class="c-hair" cx="300" cy="180" r="58"/>
+        <circle class="c-hair" cx="258" cy="240" r="36"/>
+        <circle class="c-hair" cx="342" cy="240" r="36"/>
+        <circle class="c-hair" cx="300" cy="236" r="32"/>
+        <circle class="c-hair-hi" cx="226" cy="178" r="14"/>
+        <circle class="c-hair-hi" cx="292" cy="150" r="16"/>
+        <circle class="c-hair-hi" cx="366" cy="176" r="13"/>
+        <circle class="c-hair-hi" cx="176" cy="226" r="11"/>
+        <circle class="c-hair-hi" cx="412" cy="226" r="11"/>
+      </g>
+      <circle class="c-blush" cx="210" cy="428" r="24"/>
+      <circle class="c-blush" cx="390" cy="428" r="24"/>
+      <g class="freckles">
+        <circle class="c-skin-shade" cx="206" cy="404" r="4"/><circle class="c-skin-shade" cx="222" cy="414" r="4"/><circle class="c-skin-shade" cx="204" cy="422" r="3.5"/>
+        <circle class="c-skin-shade" cx="394" cy="404" r="4"/><circle class="c-skin-shade" cx="378" cy="414" r="4"/><circle class="c-skin-shade" cx="396" cy="422" r="3.5"/>
+      </g>
+      <g class="eyes">
+        <g class="eyes-open">
+          <ellipse class="c-white" cx="244" cy="360" rx="27" ry="31"/>
+          <ellipse class="c-white" cx="356" cy="360" rx="27" ry="31"/>
+          <g class="pupils">
+            <circle class="c-ink" cx="246" cy="364" r="15"/>
+            <circle class="c-ink" cx="358" cy="364" r="15"/>
+            <circle class="c-white" cx="252" cy="356" r="5"/>
+            <circle class="c-white" cx="364" cy="356" r="5"/>
+          </g>
+        </g>
+        <g class="eyes-closed">
+          <path class="s-ink" stroke-width="6" d="M219 364 Q244 377 269 364"/>
+          <path class="s-ink" stroke-width="6" d="M331 364 Q356 377 381 364"/>
+        </g>
+      </g>
+      <path class="s-brow brow-l" stroke-width="12" d="M214 306 Q242 292 270 302"/>
+      <path class="s-brow brow-r" stroke-width="12" d="M330 302 Q358 292 386 306"/>
+      <path class="s-shade" stroke-width="6" d="M300 392 Q288 414 300 422 Q308 425 314 419"/>
+      <g class="mouths">
+        <path class="mouth-rest s-ink" stroke-width="6" d="M270 458 Q300 478 330 458"/>
+        <g class="mouth-mbp">
+          <path class="s-ink" stroke-width="7" d="M274 464 Q300 470 326 464"/>
+          <path class="s-shade" stroke-width="4" d="M284 476 Q300 480 316 476"/>
+        </g>
+        <g class="mouth-ee">
+          <path class="c-mouth" d="M262 454 Q300 446 338 454 Q300 488 262 454 Z"/>
+          <path class="c-white" d="M268 454 Q300 448 332 454 L329 461 Q300 457 271 461 Z"/>
+        </g>
+        <g class="mouth-aa">
+          <path class="c-mouth" d="M266 450 Q300 442 334 450 Q340 498 300 504 Q260 498 266 450 Z"/>
+          <path class="c-white" d="M271 451 Q300 445 329 451 L327 460 Q300 456 273 460 Z"/>
+          <ellipse class="c-tongue" cx="300" cy="490" rx="21" ry="10"/>
+        </g>
+        <g class="mouth-oh">
+          <ellipse class="c-mouth" cx="300" cy="470" rx="18" ry="23"/>
+          <ellipse class="c-tongue" cx="300" cy="484" rx="10" ry="6"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

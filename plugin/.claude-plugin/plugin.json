@@ -1,0 +1,10 @@
+{
+  "name": "reel",
+  "description": "Turn any topic, article, or notes into a researched, narrated, captioned Instagram Reel built from real footage, archives, data, and maps using HyperFrames.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Pritam"
+  },
+  "license": "MIT",
+  "keywords": ["video", "instagram", "reels", "shorts", "explainer", "hyperframes", "skill"]
+}

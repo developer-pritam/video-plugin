@@ -1,0 +1,23 @@
+/* /duo character paint. Every character.svg paints with these classes; its root <svg> carries
+   the palette as custom properties, so a reel can recolour a character with one style attribute. */
+.duo-char svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.duo-char .c-skin { fill: var(--skin); }
+.duo-char .c-skin-shade { fill: var(--skin-shade); }
+.duo-char .c-hair { fill: var(--hair); }
+.duo-char .c-hair-hi { fill: var(--hair-hi); }
+.duo-char .c-top { fill: var(--top); }
+.duo-char .c-top-shade { fill: var(--top-shade); }
+.duo-char .c-under { fill: var(--under); }
+.duo-char .c-white { fill: #fbf8f2; }
+.duo-char .c-ink { fill: var(--ink); }
+.duo-char .c-mouth { fill: var(--mouth); }
+.duo-char .c-tongue { fill: var(--tongue); }
+.duo-char .c-blush { fill: var(--blush); opacity: 0.35; }
+.duo-char .s-ink { fill: none; stroke: var(--ink); stroke-linecap: round; stroke-linejoin: round; }
+.duo-char .s-brow { fill: none; stroke: var(--brow); stroke-linecap: round; }
+.duo-char .s-shade { fill: none; stroke: var(--skin-shade); stroke-linecap: round; }
+.duo-char .s-frame { fill: rgba(255, 255, 255, 0.08); stroke: var(--frame); }
+.duo-char .s-white { fill: none; stroke: #fbf8f2; stroke-linecap: round; }
+/* Initial visibility; the rig takes over on the timeline. */
+.duo-char .eyes-closed, .duo-char .arm-g-up,
+.duo-char .mouth-mbp, .duo-char .mouth-ee, .duo-char .mouth-aa, .duo-char .mouth-oh { opacity: 0; }

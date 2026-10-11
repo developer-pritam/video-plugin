@@ -1,0 +1,40 @@
+# ── Secrets ──────────────────────────────────────────────────────────────────
+# Every key lives in .env or ~/.config/reel/env. Only the empty template ships.
+.env
+.env.*
+!.env.example
+
+# ── Generated per-run output ─────────────────────────────────────────────────
+# Renders, voice tracks, and downloaded media carry third-party licenses
+# (Pexels, Wikimedia CC BY-SA, screenshots for commentary) that apply to the
+# finished reel, not to redistribution from this repo.
+reel-output*/
+
+# ── Your own setup ───────────────────────────────────────────────────────────
+# channels/ holds REEL.md (private workflow overrides) and per-channel data.
+# Keep it out of the plugin repo; version it separately if you want history.
+/channels/
+
+# ── Video/audio renders never belong in the source ───────────────────────────
+# Bundled CC0 SFX in plugin/skills/reel/assets/sfx are .ogg/.wav and are kept.
+*.mp4
+*.mov
+*.webm
+*.m4a
+
+# ── Local tool state ─────────────────────────────────────────────────────────
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.media/
+.hyperframes/
+*.local
+*.local.json
+
+# ── OS / editor ──────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
