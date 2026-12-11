@@ -123,7 +123,7 @@ Optional per variant: `place`, `zoom` (minimum zoom, default 1), `dim` (hero bri
 node <skill-dir>/scripts/thumbnail.mjs --spec <output-dir>/thumbnail.json --out-dir <output-dir>
 ```
 
-With `--name <name>`: writes `<name>-thumb.jpg` (`-thumb-b`, `-thumb-c` for extra variants) and a starter `youtube.txt` to `--out-dir`, and `thumb-review.jpg` to `--review-dir` (`build/`). Write the full `youtube.txt` after this step, since the script overwrites it.
+With `--name <name>`: writes `<name>-thumb.jpg` (`-thumb-b`, `-thumb-c` for extra variants) to `--out-dir`, and `thumb-review.jpg` + `thumb-notes.txt` (the title and per-variant angles) to `--review-dir` (`build/`). It never writes `youtube.txt`; you write that in full and copy the thumbnail lines in from `thumb-notes.txt`.
 
 ## Uploading
 

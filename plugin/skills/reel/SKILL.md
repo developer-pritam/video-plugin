@@ -1,6 +1,6 @@
 ---
 name: reel
-description: Turn any topic, article, notes, or script into a researched, narrated, captioned 9:16 Instagram Reel (also works for TikTok / YouTube Shorts) built from real footage, archival images, data, and maps using Hyperframes. Use when someone says "/reel", "make a reel about…", "turn this into a reel/short", "explain X in a reel", "reel on the history of…", "5 tips reel", or pastes notes and wants a short vertical video. Not for product launch videos of the current codebase.
+description: Turn any topic, article, notes, or script into a researched, narrated, captioned 9:16 Instagram Reel (also works for TikTok / YouTube Shorts) built from real footage, archival images, data, and maps using Hyperframes, or with --carousel into an Instagram carousel of branded slides. Use when someone says "/reel", "make a reel about…", "turn this into a reel/short", "explain X in a reel", "reel on the history of…", "5 tips reel", "make a carousel about…", or pastes notes and wants a short vertical video or swipeable slides. Not for product launch videos of the current codebase.
 ---
 
 # /reel
@@ -37,15 +37,18 @@ Parse the complete `/reel` invocation before doing anything else. Everything tha
 | `--spicy` | flag → allow occasional profanity (see `informed-friend` in `tones.md`) | clean language |
 | `--review-script` | flag (alias `--review`) → stop after Step 2 and get the script approved before spending on voice | run straight through |
 | `--register` | `teach` (calm, second-person, analogy-first) or `argue` (contrast, cascade, a villain) | `teach` |
+| `--carousel` | flag → an Instagram carousel (5–10 stills) instead of a video; see below | video |
 
 Freeform tone direction is mapped to the nearest preset for pacing, but the user's words are preserved in the plan and brief.
+
+**Carousels.** With `--carousel` (or "make a carousel about…", "turn this into slides for Insta"), read [references/carousel.md](references/carousel.md) after Step 1. Steps 0–1 run as usual; Step 2 writes `build/carousel.json` instead of a script; Steps 3 and 5 are skipped; Step 4 sources only the slides that need an image; Step 6 is `carousel.mjs` + `instagram.txt`. The root holds `<name>-01.jpg …` and `instagram.txt`, no video, no thumbnail, no `youtube.txt`.
 
 ## What this skill does
 
 1. Researches the topic and builds a sourced fact sheet (or uses the user's notes).
 2. Writes a spoken script and a scene-by-scene storyboard in one of three formats — and with `--review-script`, gets it approved before spending anything.
 3. Records the voice first (ElevenLabs → user recording → Kokoro) and times every scene to it.
-4. Sources real visuals per scene: stock video, archives, data charts, maps; AI only as a last resort.
+4. Sources visuals per scene: stock video, archives, data charts, maps for what was really filmed; generated imagery for what never happened.
 5. Hands a focused brief to Hyperframes, which builds the 1080×1920 composition with word-synced captions.
 6. Renders, makes the opening title card the cover, designs 2–3 vertical Shorts thumbnails to choose between, mixes and ducks music, and writes the caption, credits, and sources.
 
@@ -58,6 +61,7 @@ reel-output/great-emu-war-2026-09-20-101500/
   beagle-2.mp4            — the final video, with music, named after the video (`<name>.mp4`)
   beagle-2-thumb.jpg      — the Shorts thumbnail (`<name>-thumb.jpg`; `-thumb-b`, `-thumb-c` only if more variants were asked for)
   youtube.txt             — title, description, tags, pinned comment
+  comment-dm.json         — only for a comment → DM reel: the keyword and what gets DM'd (references/comment-dm.md)
   build/
     input.txt  research.md  reel-plan.md  script.txt  sources.md  composition-brief.md
     voice/ (voice.wav, words.json, timing.json)  voice-cta/ (the spoken subscribe line)
@@ -68,13 +72,13 @@ reel-output/great-emu-war-2026-09-20-101500/
 
 Do **not** make `caption.txt`, `cover.jpg`, `cover-grid.jpg` or `reel-no-music.mp4` unless the user asks for them (`deliver.mjs --extras` keeps the cover and the no-music version). Everywhere below, a working file path means `<output-dir>/build/…`.
 
-**Local setup.** If the working directory has `channels/REEL.md`, read it before Step 0. It is the user's own setup (a different output root, extra steps before scripting or after delivery) and overrides this file wherever the two disagree. Everywhere below, read `reel-output/` as whichever root the run uses.
+**Local setup.** If the working directory has `channels/REEL.md`, read it before Step 0; otherwise, if this plugin ships a `PACK.md` at its root (a Studio pack: `${CLAUDE_PLUGIN_ROOT}/PACK.md`), read that. Either is the user's own setup (brands, a different output root, extra steps before scripting or after delivery) and overrides this file wherever the two disagree. Everywhere below, read `reel-output/` as whichever root the run uses. When a brand kit is available (`node scripts/lib/brand.mjs show`), pass `--brand <slug>` to voice.mjs, deliver.mjs and thumbnail.mjs so they read its voice, colours, fonts and logo.
 
 ## Skill directory
 
 `<skill-dir>` is the directory containing this `SKILL.md`. Claude Code prints it as "Base directory for this skill" when the skill loads; other agents: wherever the skill was installed. Scripts live in `<skill-dir>/scripts/`, bundled SFX in `<skill-dir>/assets/sfx/`. Never guess an install path.
 
-All scripts are zero-dependency Node 22 ESM. Each prints exactly one JSON line to stdout (`{"ok":true,...}` or `{"ok":false,"reason":...}`) and progress to stderr. A missing API key is never an error: the script reports the fallback and exits 0.
+All scripts are zero-dependency Node 22 ESM (`sim.mjs` also needs `uv` for its terrain cutter). Each prints exactly one JSON line to stdout (`{"ok":true,...}` or `{"ok":false,"reason":...}`) and progress to stderr. A missing API key is never an error: the script reports the fallback and exits 0.
 
 ---
 
@@ -103,6 +107,8 @@ Build `research.md`: a sourced fact sheet, a hook candidate, a visual-evidence i
 **Read:** [references/step-2-script.md](references/step-2-script.md), [references/formats.md](references/formats.md), [references/tones.md](references/tones.md), [references/instagram.md](references/instagram.md)
 
 Write `reel-plan.md` (angle, hook, storyboard) and `script.txt` (the spoken words with `[s1]`, `[s2]` … scene markers).
+
+**Comment → DM reels** (the user asks for one, or the video promises a link/repo/guide to send): read [references/comment-dm.md](references/comment-dm.md), pick the keyword and what gets sent now, write it with `scripts/comment-dm.mjs`, and end the script on the keyword ask. Show the keyword and the DM text with the script for approval.
 
 **Gate:** `node <skill-dir>/scripts/score-script.mjs --script <output-dir>/script.txt --profile <register> --payoff <twist-scene> --length <target>` reports `ok: true`, or every remaining failure is deliberate and named to the user. Plus: every factual line traces to `research.md`; the plan names the establishing card (kicker, topic, promise, hero) and 2–3 thumbnail angles; every scene names a visual source type.
 
@@ -134,9 +140,9 @@ Run `voice.mjs` to produce `voice/voice.wav`, `voice/words.json` (word timings),
 
 **Read:** [references/step-4-visuals.md](references/step-4-visuals.md), [references/sources.md](references/sources.md)
 
-For each scene, fetch candidates with `fetch-media.mjs` / `fetch-data.mjs` / `map.mjs` (and `genai.mjs` only as a last resort), **look at the candidates**, and choose. Record the pick per scene in `reel-plan.md`.
+For each scene, fetch candidates with `fetch-media.mjs` / `fetch-data.mjs` / `map.mjs` (and `genai.mjs` for scenes that depict something that never happened), **look at the candidates**, and choose. For moments no camera filmed (a landing seen from outside, a rover driving its real route), render a simulation on real terrain with `sim.mjs`. Record the pick per scene in `reel-plan.md`.
 
-**Gate:** every scene has a chosen asset (or is intentionally typographic); every chosen asset has license + attribution in `media/credits.json`; at most 2 AI-generated shots, none photoreal depictions of real people or real events.
+**Gate:** every scene has a chosen asset (or is intentionally typographic); every chosen asset has license + attribution in `media/credits.json`; no AI depiction of a real person or a real event; AI shots are all labeled `aiGenerated` and disclosed in the description.
 
 ---
 
@@ -159,7 +165,7 @@ Write `composition-brief.md`, then build `composition/` (1080×1920) with the vo
 
 Render, then run `deliver.mjs --name <name> --out-dir <output-dir> --work-dir <output-dir>/build` to mix + duck music, loudness-normalize, and write `<name>.mp4` to the folder root (intermediates are deleted). Write `build/thumbnail.json` and run `thumbnail.mjs --name <name> --out-dir <output-dir> --review-dir <output-dir>/build`; read `build/thumb-review.jpg`. Write `youtube.txt` (root) and `build/sources.md`.
 
-**Gate:** the folder root holds exactly `<name>.mp4` (1080×1920), `<name>-thumb*.jpg` and `youtube.txt` (+ `build/`); the reel ends on the subscribe card after the spoken callback; `build/sources.md` exists; `thumbnail.mjs` ran with no warnings and its review sheet was read.
+**Gate:** the folder root holds exactly `<name>.mp4` (1080×1920), `<name>-thumb*.jpg` and `youtube.txt` (+ `build/`); `youtube.txt` has every section (TITLE, DESCRIPTION with sources + credits, TAGS, PINNED COMMENT, OTHER UPLOAD SETTINGS), not just a title; the reel ends on the subscribe card after the spoken callback; `build/sources.md` exists; `thumbnail.mjs` ran with no warnings and its review sheet was read.
 
 ---
 

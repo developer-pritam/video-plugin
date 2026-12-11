@@ -11,9 +11,11 @@ export const UA =
   `reel-skill/0.1 (Instagram reel research tool; ${process.env.REEL_CONTACT || 'https://github.com/latent-spaces/brag'})`;
 
 export const CONFIG_DIR = join(homedir(), '.config', 'reel');
+// A Studio pack (the hosted service's plugin) keeps its settings here; its setup hook writes the file.
+export const STUDIO_CONFIG_DIR = join(homedir(), '.config', 'studio');
 
 // Load KEY=value lines, without overriding the real environment.
-// Order (first wins): process env → ./.env and up to 6 parent dirs → ~/.config/reel/env.
+// Order (first wins): process env → ./.env and up to 6 parent dirs → ~/.config/studio/env → ~/.config/reel/env.
 // Keep project .env files out of git (this repo's .gitignore already covers .env).
 export function loadEnv() {
   const files = [];
@@ -24,7 +26,7 @@ export function loadEnv() {
     if (up === dir) break;
     dir = up;
   }
-  files.push(join(CONFIG_DIR, 'env'));
+  files.push(join(STUDIO_CONFIG_DIR, 'env'), join(CONFIG_DIR, 'env'));
   for (const file of files) {
     if (!existsSync(file)) continue;
     for (const line of readFileSync(file, 'utf8').split('\n')) {
@@ -39,6 +41,21 @@ export function loadEnv() {
 export function key(name) {
   const v = process.env[name];
   return v && v.trim() ? v.trim() : null;
+}
+
+// Where a vendor's API lives: <NAME>_API_BASE when set (a Studio pack points it at the service's proxy, which
+// meters the call against the customer's plan and answers 402 when it's used up), else the vendor itself.
+export function apiBase(name, dflt) {
+  return (key(`${name}_API_BASE`) || dflt).replace(/\/+$/, '');
+}
+
+// The body of a 402 from the proxy, as one line for an error message.
+export function quotaReason(text) {
+  try {
+    const j = JSON.parse(text);
+    if (j.reason === 'quota_exceeded') return `your ${j.kind} allowance is used up (${j.used}/${j.limit}); it resets on ${String(j.resetsAt).slice(0, 10)}`;
+  } catch {}
+  return null;
 }
 
 // Minimal argv parser: positional args in `_`, `--flag value`, `--flag=value`, bare `--flag` → true.

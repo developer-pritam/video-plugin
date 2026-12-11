@@ -25,7 +25,7 @@ const tools = {
   node: { ok: nodeMajor >= 22, detail: process.versions.node },
   ffmpeg: { ok: hasCmd('ffmpeg') && hasCmd('ffprobe') },
   hyperframes: { ok: !!hfVersion, detail: hfVersion || 'not runnable via npx' },
-  uv: { ok: hasCmd('uv'), detail: 'optional: music cue analysis' },
+  uv: { ok: hasCmd('uv'), detail: 'optional: music cue analysis, sim.mjs terrain' },
 };
 
 const eleven = !!key('ELEVENLABS_API_KEY');
@@ -46,7 +46,12 @@ const sources = {
   owid: { ok: true, kind: 'datasets for charts (CC BY)' },
   worldbank: { ok: true, kind: 'indicators for charts (CC BY 4.0)' },
   mapbox: { ok: !!key('MAPBOX_TOKEN'), kind: 'satellite/street map stills', need: 'MAPBOX_TOKEN (free tier)' },
-  fal: { ok: !!key('FAL_KEY'), kind: 'AI illustration / b-roll (last resort)', need: 'FAL_KEY' },
+  fal: { ok: !!key('FAL_KEY'), kind: 'AI image / clip (what-ifs, fiction, impossible angles)', need: 'FAL_KEY' },
+  codex: {
+    ok: [process.env.CODEX_BIN, join(homedir(), '.codex/plugins/.plugin-appserver/codex'), '/Applications/ChatGPT.app/Contents/Resources/codex'].some((p) => p && existsSync(p)) || hasCmd('codex'),
+    kind: 'AI stills on the ChatGPT subscription (genai.mjs --use character | self | whatif)',
+    need: 'ChatGPT app (bundles the codex CLI), logged in',
+  },
   heygenCatalog: { ok: !!mediaUse && heygen, kind: 'music + images via media-use', need: mediaUse ? 'heygen CLI + `heygen auth login --oauth`' : 'media-use skill + heygen CLI' },
 };
 
@@ -64,7 +69,7 @@ const summary = [
   `Archives: ${archives.join(', ')}`,
   `Data: OWID, World Bank`,
   `Maps: ${sources.mapbox.ok ? 'Mapbox' : 'off (no MAPBOX_TOKEN)'}`,
-  `AI: ${sources.fal.ok ? 'fal.ai (sparingly)' : 'off'}`,
+  `AI: ${sources.fal.ok ? 'fal.ai (sparingly)' : sources.codex.ok ? 'Codex stills (character / self / whatif only)' : 'off'}`,
   `Music: ${music}`,
 ].join(' · ');
 

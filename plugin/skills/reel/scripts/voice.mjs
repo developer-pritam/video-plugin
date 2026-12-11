@@ -14,7 +14,8 @@ import { existsSync, readFileSync, renameSync, rmSync, writeFileSync } from 'nod
 import { homedir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { TAG_RE, align, norm, parseScript, round, sceneTiming, scriptTokens, stripTags } from './lib/align.mjs';
-import { done, ensureDir, fail, fetchWithRetry, hyperframes, key, loadEnv, log, parseArgs, probe, run } from './lib/common.mjs';
+import { loadBrand } from './lib/brand.mjs';
+import { apiBase, done, ensureDir, fail, fetchWithRetry, hyperframes, key, loadEnv, log, parseArgs, probe, quotaReason, run } from './lib/common.mjs';
 
 loadEnv();
 const args = parseArgs();
@@ -57,7 +58,13 @@ async function synth() {
   if (provider === 'elevenlabs') {
     if (!key('ELEVENLABS_API_KEY')) fail('provider elevenlabs requested but ELEVENLABS_API_KEY is not set');
     try {
-      voiceUsed = voiceArg || key('ELEVENLABS_VOICE_ID') || DEFAULT_ELEVEN_VOICE;
+      // The brand kit's voice wins over the global default; --voice overrides both. --voice-role picks the kit's alternate.
+      const kit = loadBrand(args)?.tokens.voice ?? null;
+      const role = args['voice-role'] ? String(args['voice-role']) : null;
+      const alt = kit?.alt ?? (kit?.second ? { id: kit.second, role: 'second' } : null); // the private kits say "second"
+      const kitVoice = kit && role && alt && (alt.role === role || role === 'alt' || role === 'second') ? alt : kit;
+      if (kitVoice?.model && !args.model && !key('ELEVENLABS_MODEL')) process.env.ELEVENLABS_MODEL = String(kitVoice.model);
+      voiceUsed = voiceArg || kitVoice?.id || key('ELEVENLABS_VOICE_ID') || DEFAULT_ELEVEN_VOICE;
       timed = await elevenlabs(text, voiceUsed);
     } catch (err) {
       if (requested === 'elevenlabs') throw err;
@@ -91,12 +98,12 @@ async function elevenlabs(text, voiceId) {
   if (lang !== 'en') body.language_code = lang;
   log(`ElevenLabs TTS (voice ${voiceId}, model ${model})…`);
   const res = await fetchWithRetry(
-    `https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(voiceId)}/with-timestamps?output_format=mp3_44100_128`,
+    `${apiBase('ELEVENLABS', 'https://api.elevenlabs.io')}/v1/text-to-speech/${encodeURIComponent(voiceId)}/with-timestamps?output_format=mp3_44100_128`,
     { method: 'POST', headers: { 'xi-api-key': key('ELEVENLABS_API_KEY'), 'Content-Type': 'application/json' }, body: JSON.stringify(body) },
     { retries: 1, timeoutMs: 120000 },
   );
   const raw = await res.text();
-  if (!res.ok) throw new Error(`ElevenLabs HTTP ${res.status}: ${raw.slice(0, 200)}`);
+  if (!res.ok) throw new Error(quotaReason(raw) || `ElevenLabs HTTP ${res.status}: ${raw.slice(0, 200)}`);
   const data = JSON.parse(raw);
   const mp3 = join(outDir, 'elevenlabs.mp3');
   writeFileSync(mp3, Buffer.from(data.audio_base64, 'base64'));

@@ -1,0 +1,12 @@
+{
+  "description": "Keeps the Studio pack's settings, brand kits and (if enabled) shared memory in step with the service.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume",
+        "hooks": [{ "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/pack/scripts/setup.mjs\" --hook session", "timeout": 30, "statusMessage": "Studio: brand kit sync" }]
+      }
+    ],
+    "Stop": [{ "hooks": [{ "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/pack/scripts/memory-sync.mjs\" --hook stop", "timeout": 30 }] }]
+  }
+}

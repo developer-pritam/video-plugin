@@ -102,7 +102,7 @@ Then **read `thumb-review.jpg`** — every variant side by side at Shorts-shelf 
 
 ## Gate
 
-The folder root holds exactly `<name>.mp4` (1080×1920), `<name>-thumb*.jpg`, `youtube.txt` and `build/`; the reel ends on the subscribe card after the spoken callback; `build/sources.md` exists; `thumbnail.mjs` ran with no warnings and `build/thumb-review.jpg` was read.
+The folder root holds exactly `<name>.mp4` (1080×1920), `<name>-thumb*.jpg`, `youtube.txt` and `build/`; `youtube.txt` has every section (TITLE, DESCRIPTION with sources + credits, TAGS, PINNED COMMENT, OTHER UPLOAD SETTINGS), not just a title; the reel ends on the subscribe card after the spoken callback; `build/sources.md` exists; `thumbnail.mjs` ran with no warnings and `build/thumb-review.jpg` was read.
 
 ## Final output structure
 

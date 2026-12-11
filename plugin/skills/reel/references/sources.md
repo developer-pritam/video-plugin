@@ -44,11 +44,12 @@ Every provider is optional except the free archives. Keys are read from real env
 | User recording | none | `--voice-file`. The most human option. |
 | Kokoro (local) | none | Installed once into `~/.venvs/kokoro` (see doctor output). Timings via `hyperframes transcribe`. |
 
-## AI (`genai.mjs`, last resort)
+## AI (`genai.mjs`, for what never happened)
 
 | Provider | Key | Defaults |
 |---|---|---|
 | fal.ai | `FAL_KEY` | Image: `fal-ai/recraft/v3/text-to-image` (illustration styles). Video: `fal-ai/kling-video/v2.5-turbo/pro/text-to-video` or `…/image-to-video` (9:16, 5s). Override with `--model`. Model ids change; check fal.ai if a call 404s. |
+| Codex (ChatGPT subscription) | none (the ChatGPT app's logged-in `codex` CLI) | Used when there is no `FAL_KEY`, or with `--provider codex`. Stills only, ~75 s each, 1024×1536, `--transparent` for cutouts, `--image` to edit or keep a subject consistent. Only for `--use character` (Pip, /skit figures, cartoon explainers), `--use self` (the user's own photo) or `--use whatif`. ChatGPT's GIF maker is app-only so far: convert a GIF to MP4 (WebM if it has transparency) before it goes in a composition, because a GIF plays on its own clock instead of the render's. |
 
 ## License rules for every reel
 
@@ -56,5 +57,5 @@ Every provider is optional except the free archives. Keys are read from real env
 2. Everything used appears in `media/credits.json` with license + attribution; `caption.txt` carries the required attributions; `sources.md` carries the full table.
 3. Screenshots of articles/posts are used for commentary with the outlet named on screen, tightly cropped, never as the reel's main visual for long.
 4. People in stock footage are not used for sensitive claims (health conditions, crime, politics) about "them".
-5. AI-generated visuals are disclosed in the caption.
+5. AI-generated visuals are disclosed in the description/caption, never labeled on screen. They may depict what never happened (what-ifs, fiction, impossible angles) but never a real person or a real event. The one exception is the user's own face from their own photo (`--use self`), for small moves like an end-card wave.
 6. Music is never ripped from commercial releases. Use the user's licensed library, the HeyGen catalog, or Instagram's in-app audio.

@@ -12,7 +12,7 @@
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { basename, dirname, join, resolve } from 'node:path';
-import { CONFIG_DIR, done, ensureDir, fail, fetchWithRetry, key, loadEnv, log, parseArgs, probe, run } from './lib/common.mjs';
+import { CONFIG_DIR, apiBase, done, ensureDir, fail, fetchWithRetry, key, loadEnv, log, parseArgs, probe, run } from './lib/common.mjs';
 
 loadEnv();
 const args = parseArgs();
@@ -39,7 +39,7 @@ async function make() {
     }
     log(`generating "${prompt.slice(0, 50)}" (${duration}s)…`);
     const res = await fetchWithRetry(
-      'https://api.elevenlabs.io/v1/sound-generation',
+      `${apiBase('ELEVENLABS', 'https://api.elevenlabs.io')}/v1/sound-generation`,
       {
         method: 'POST',
         headers: { 'xi-api-key': key('ELEVENLABS_API_KEY'), 'Content-Type': 'application/json' },

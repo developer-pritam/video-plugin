@@ -8,7 +8,7 @@ description: Turn a premise into a 9:16 animated stick-figure comedy skit — tw
 The format (from `reference/saasflash/anima.honey_*.mp4`): one joke, told as a conversation. There's no
 footage, graphics or narrator. The whole frame is a drawn set, and the camera cuts to whoever is talking.
 
-Output goes to `reel-output/<slug>-skit-<timestamp>/` (or the root `channels/REEL.md` names, when it exists). The pieces are:
+Output goes to `reel-output/<slug>-skit-<timestamp>/` (or the root `channels/REEL.md` names, when it exists, else the plugin's `PACK.md`). The pieces are:
 - **Voice + lip-sync** come from `/duo` (`skills/duo/scripts/dialogue-voice.mjs`, `mouth.mjs`), used as they are. Don't edit `/duo` for skit needs.
 - **Characters**: `scripts/lib/characters.mjs`. Generated SVG stick figures (hair: `messy | ponytail | quiff`, plus hairColor, skin, shirt, lashes, collar).
 - **Sets**: `scripts/lib/scenes.mjs`. Flat vector 1080×1920 worlds (`cafe`). A new set must keep the shared seat geometry.

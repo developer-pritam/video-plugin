@@ -8,9 +8,10 @@
 // Writes into --out-dir:
 //   <name>-thumb.jpg       variant a (others: <name>-thumb-<id>.jpg); without --name: yt-thumb-<id>.jpg.
 //                          1080x1920 for Shorts (default), 1280x720 with "format": "landscape"
-//   youtube.txt            the paired title and what each variant is testing
 //   cover-designed.jpg     1080x1920, only when the spec has a `cover` block (upload as the custom cover)
 //   thumb-review.jpg       every design at the sizes people actually see it — read this before shipping
+//   thumb-notes.txt        the paired title and what each variant is testing (into --review-dir). It never
+//                          writes youtube.txt: a title-only stub there looked finished and shipped empty.
 //
 // Rules for writing the spec live in references/thumbnails.md. Words wrapped in *asterisks* get the accent.
 import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -113,9 +114,11 @@ try {
     ...made.filter((m) => m.kind === 'youtube').map((m) => `  ${m.id}: ${thumbName(m.id)} — ${m.angle || 'no angle noted'}`),
   ];
   if (yt.description) lines.push('', 'Description:', yt.description);
-  writeFileSync(join(outDir, 'youtube.txt'), lines.join('\n') + '\n');
+  const notes = join(dirname(review), 'thumb-notes.txt');
+  writeFileSync(notes, lines.join('\n') + '\n');
+  const todo = existsSync(join(outDir, 'youtube.txt')) ? null : 'write youtube.txt in full (title, description, sources, credits, tags, pinned comment); copy the thumbnail lines from thumb-notes.txt';
 
-  done({ ok: true, format: formatName, files: made.map((m) => m.file), review, youtube: join(outDir, 'youtube.txt'), fitted: made.map(({ kind, id, titlePx }) => ({ kind, id, titlePx })), warnings });
+  done({ ok: true, format: formatName, files: made.map((m) => m.file), review, notes, todo, fitted: made.map(({ kind, id, titlePx }) => ({ kind, id, titlePx })), warnings });
 } catch (e) {
   fail(e.message || String(e));
 }
